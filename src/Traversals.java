@@ -11,7 +11,18 @@ public class Traversals {
    * @return the sum of leaf node values, or 0 if the tree is null
    */
   public static int sumLeafNodes(TreeNode<Integer> node) {
-    return 0;
+    if(node == null) return 0;
+
+    int sum = 0;
+
+    if(node.left == null && node.right == null){
+      return node.value;
+    }
+
+    sum += sumLeafNodes(node.left);
+    sum += sumLeafNodes(node.right);
+
+    return sum;
   }
 
   /**
@@ -23,7 +34,19 @@ public class Traversals {
    * @return the count of internal nodes, or 0 if the tree is null
    */
   public static int countInternalNodes(TreeNode<Integer> node) {
-    return 0;
+    if(node == null) return 0;
+
+    int count = 0;
+
+
+    if(node.left != null || node.right != null && (node.left != null && node.right != null)){
+      count += 1;
+    }
+      
+    count += countInternalNodes(node.left);
+    count += countInternalNodes(node.right);
+
+    return count;
   }
 
   /**
@@ -37,7 +60,11 @@ public class Traversals {
    * @return a post-order traversal string, or an empty string if the tree is null
    */
   public static <T> String buildPostOrderString(TreeNode<T> node) {
-    return null;
+    if(node == null) return "";
+
+    String left = buildPostOrderString(node.left);
+    String right = buildPostOrderString(node.right);
+    return left + right + node.value.toString();
   }
 
   /**
