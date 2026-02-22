@@ -3,7 +3,8 @@ import java.util.*;
 public class Traversals {
 
   /**
-   * Returns the sum of the values of all leaf nodes in the given tree of integers.
+   * Returns the sum of the values of all leaf nodes in the given tree of
+   * integers.
    * A leaf node is defined as a node with no children.
    * If node is null, this method returns 0.
    *
@@ -11,11 +12,20 @@ public class Traversals {
    * @return the sum of leaf node values, or 0 if the tree is null
    */
   public static int sumLeafNodes(TreeNode<Integer> node) {
-    return 0;
+    if (node == null) {
+      return 0;
+    }
+
+    if (node.left == null && node.right == null) {
+      return node.value;
+    }
+
+    return sumLeafNodes(node.left) + sumLeafNodes(node.right);
   }
 
   /**
-   * Counts the number of internal nodes (non-leaf nodes) in the given tree of integers.
+   * Counts the number of internal nodes (non-leaf nodes) in the given tree of
+   * integers.
    * An internal node has at least one child.
    * If node is null, this method returns 0.
    *
@@ -23,12 +33,23 @@ public class Traversals {
    * @return the count of internal nodes, or 0 if the tree is null
    */
   public static int countInternalNodes(TreeNode<Integer> node) {
-    return 0;
+    if (node == null) {
+      return 0;
+    }
+
+    if (node.left == null && node.right == null) {
+      return 0;
+    }
+
+    // we add everthing up and add the 1
+    return 1 + countInternalNodes(node.left) + countInternalNodes(node.right);
   }
 
   /**
-   * Creates a string by concatenating the string representation of each node's value
-   * in a post-order traversal of the tree. For example, if the post-order visitation
+   * Creates a string by concatenating the string representation of each node's
+   * value
+   * in a post-order traversal of the tree. For example, if the post-order
+   * visitation
    * encounters values "a", "b", and "c" in that order, the result is "abc".
    * If node is null, returns an empty string.
    *
@@ -37,19 +58,56 @@ public class Traversals {
    * @return a post-order traversal string, or an empty string if the tree is null
    */
   public static <T> String buildPostOrderString(TreeNode<T> node) {
-    return null;
+    if (node == null) {
+      return "";
+    }
+
+    // we first go through the left then the right and then we add the current node
+    // value to the string
+    String left = buildPostOrderString(node.left);
+    String right = buildPostOrderString(node.right);
+
+    // use a tostring to convert the value to a string
+    return left + right + node.value.toString();
   }
 
   /**
-   * Collects the values of all nodes in the tree level by level, from top to bottom.
+   * Collects the values of all nodes in the tree level by level, from top to
+   * bottom.
    * If node is null, returns an empty list.
    *
    * @param node the node of the tree
    * @param <T>  the type of values stored in the tree
-   * @return a list of node values in a top-to-bottom order, or an empty list if the tree is null
+   * @return a list of node values in a top-to-bottom order, or an empty list if
+   *         the tree is null
    */
   public static <T> List<T> collectLevelOrderValues(TreeNode<T> node) {
-    return null;
+    // we can use a list to store the result
+    List<T> result = new ArrayList<>();
+
+    if (node == null) {
+      return result;
+    }
+
+    // we can use a queue to keep track of the nodes at each level
+    Queue<TreeNode<T>> queue = new LinkedList<>();
+    queue.add(node);
+
+    // we will go though each nodes level by level until the queue is empty
+    while (!queue.isEmpty()) {
+      TreeNode<T> current = queue.remove();
+      result.add(current.value);
+
+      if (current.left != null) {
+        queue.add(current.left);
+      }
+
+      if (current.right != null) {
+        queue.add(current.right);
+      }
+    }
+
+    return result;
   }
 
   /**
@@ -60,26 +118,67 @@ public class Traversals {
    * @return the number of unique values in the tree, or 0 if the tree is null
    */
   public static int countDistinctValues(TreeNode<Integer> node) {
-    return 0;
+    Set<Integer> set = new HashSet<>();
+    collect(node, set);
+    return set.size();
+  }
+
+  // a helper method to collect the values of the nodes in a set i useully dont
+  // like to use a helper method but it is very useful in this case
+  private static void collect(TreeNode<Integer> node, Set<Integer> set) {
+    if (node == null) {
+      return;
+    }
+
+    set.add(node.value);
+
+    collect(node.left, set);
+    collect(node.right, set);
   }
 
   /**
    * Determines whether there is at least one root-to-leaf path in the tree
-   * where each successive node's value is strictly greater than the previous node's value.
+   * where each successive node's value is strictly greater than the previous
+   * node's value.
    * If node is null, returns false.
    *
    * @param node the node of the tree
-   * @return true if there exists a strictly increasing root-to-leaf path, false otherwise
+   * @return true if there exists a strictly increasing root-to-leaf path, false
+   *         otherwise
    */
   public static boolean hasStrictlyIncreasingPath(TreeNode<Integer> node) {
-    return false;
+    if (node == null) {
+      return false;
+    }
+
+    return check(node, Integer.MIN_VALUE);
+  }
+
+  // a helper method to check if there is a strictly increasing path from the
+  // current node to a leaf
+  private static boolean check(TreeNode<Integer> node, int previous) {
+    if (node == null) {
+      return false;
+    }
+
+    if (node.value <= previous) {
+      return false;
+    }
+
+    if (node.left == null && node.right == null) {
+      return true;
+    }
+
+    return check(node.left, node.value) || check(node.right, node.value);
   }
 
   // OPTIONAL CHALLENGE
   /**
    * Checks if two trees have the same shape. Two trees have the same shape
-   * if they have exactly the same arrangement of nodes, irrespective of the node values.
-   * If both trees are null, returns true. If one is null and the other is not, returns false.
+   * if they have exactly the same arrangement of nodes, irrespective of the node
+   * values.
+   * If both trees are null, returns true. If one is null and the other is not,
+   * returns false.
    *
    * @param nodeA the node of the first tree
    * @param nodeB the node of the second tree
@@ -87,9 +186,19 @@ public class Traversals {
    * @return true if the trees have the same shape, false otherwise
    */
   public static <T> boolean haveSameShape(TreeNode<T> nodeA, TreeNode<T> nodeB) {
-    return false;
-  }
+    // if both are null → same shape
+    if (nodeA == null && nodeB == null) {
+      return true;
+    }
 
+    // if one is null and the other is not → different shape
+    if (nodeA == null || nodeB == null) {
+      return false;
+    }
+
+    // check left and right sides
+    return haveSameShape(nodeA.left, nodeB.left) && haveSameShape(nodeA.right, nodeB.right);
+  }
 
   // OPTIONAL CHALLENGE
   // Very challenging!
@@ -97,7 +206,8 @@ public class Traversals {
   // List.copyOf may be helpful
   // Consider adding a helper method
   // Consider keeping the current path in a separate variable
-  // Consider removing the current node from the current path after the node's subtrees have been traversed.
+  // Consider removing the current node from the current path after the node's
+  // subtrees have been traversed.
   /**
    * Finds all paths from the root to every leaf in the given tree.
    * Each path is represented as a list of node values from root to leaf.
@@ -106,19 +216,31 @@ public class Traversals {
    * 
    * Example:
    *
-   *         1
-   *        / \
-   *       2   3
-   *      / \    \
-   *     4   5    6
+   * 1
+   * / \
+   * 2 3
+   * / \ \
+   * 4 5 6
    * 
    * Expected output:
-   *   [[1, 2, 4], [1, 2, 5], [1, 3, 6]]
+   * [[1, 2, 4], [1, 2, 5], [1, 3, 6]]
    * 
    * @param node the root node of the tree
-   * @return a list of lists, where each inner list represents a root-to-leaf path in pre-order
+   * @return a list of lists, where each inner list represents a root-to-leaf path
+   *         in pre-order
    */
   public static <T> List<List<T>> findAllRootToLeafPaths(TreeNode<T> node) {
-    return null;
+    List<List<T>> result = new ArrayList<>();
+
+    if (node == null) {
+      return result;
+    }
+
+    List<T> path = new ArrayList<>();
+
+    return result;
+
+    // helper method to find the paths
+
   }
 }
