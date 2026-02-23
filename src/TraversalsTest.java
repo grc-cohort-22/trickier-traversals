@@ -35,6 +35,23 @@ public class TraversalsTest {
          *
          * Leaf nodes: 9, 31, 7, 100
          * Sum = 9 + 31 + 7 + 100 = 147
+         * stack 1:
+         * sum = 13
+         * 
+         * stack 2:
+         * sum = -5
+         * sum += 9;
+         * sum += sumLeafNodes(node.right);
+         * 
+         * stack 3:
+         * sum = 9
+         * sum += 31
+         * sum += 7;
+         * 
+         *  
+         * 
+         * 
+         * 
          */
         TreeNode<Integer> root = new TreeNode<>(
             13,
