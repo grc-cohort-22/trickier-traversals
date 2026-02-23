@@ -11,7 +11,17 @@ public class Traversals {
    * @return the sum of leaf node values, or 0 if the tree is null
    */
   public static int sumLeafNodes(TreeNode<Integer> node) {
-    return 0;
+    if (node == null) return 0;
+
+    if (node.left == null && node.right == null){
+      return node.value;
+    }
+
+    int leftLeaf = sumLeafNodes(node.left);
+    int rightLeaf = sumLeafNodes(node.right);
+    int sumLeaf = leftLeaf + rightLeaf;
+
+    return sumLeaf;
   }
 
   /**
@@ -23,7 +33,18 @@ public class Traversals {
    * @return the count of internal nodes, or 0 if the tree is null
    */
   public static int countInternalNodes(TreeNode<Integer> node) {
-    return 0;
+    if (node == null) return 0;
+
+    int countLeft = countInternalNodes(node.left);
+    int countRight = countInternalNodes(node.right);
+    int sum = countLeft + countRight;
+    
+    if (node.left != null || node.right != null){ 
+      sum = sum + 1;
+    } else {
+      sum = sum + 0;
+    }
+    return sum;
   }
 
   /**
@@ -37,7 +58,12 @@ public class Traversals {
    * @return a post-order traversal string, or an empty string if the tree is null
    */
   public static <T> String buildPostOrderString(TreeNode<T> node) {
-    return null;
+    if (node == null) return "";
+
+    String left = buildPostOrderString(node.left);
+    String right = buildPostOrderString(node.right);
+    
+    return left + right + node.value;
   }
 
   /**
@@ -49,7 +75,34 @@ public class Traversals {
    * @return a list of node values in a top-to-bottom order, or an empty list if the tree is null
    */
   public static <T> List<T> collectLevelOrderValues(TreeNode<T> node) {
-    return null;
+    if(node == null) return new ArrayList<>(); // return empty list 
+
+    List<T> allValues = new ArrayList<T>(); // create allValues list 
+
+    allValues.add(node.value); // add the root node's value first 
+
+    collectLevelOrderValues(node, allValues); // start traversal from root 
+    
+    return allValues; // return list 
+  }
+
+  // helper function 
+  private static <T> void collectLevelOrderValues(TreeNode<T> node, List<T> allValues){
+    if (node == null) return; // if there is no node, stop recursion 
+
+    // if left node exists, add its value
+    if (node.left != null) {
+      allValues.add(node.left.value);
+    }
+
+    // if right node exists, add its value
+    if (node.right != null){
+      allValues.add(node.right.value);
+    }
+
+    // traverse through left subtree then right subtree 
+    collectLevelOrderValues(node.left, allValues);
+    collectLevelOrderValues(node.right, allValues);
   }
 
   /**
@@ -60,7 +113,21 @@ public class Traversals {
    * @return the number of unique values in the tree, or 0 if the tree is null
    */
   public static int countDistinctValues(TreeNode<Integer> node) {
-    return 0;
+    if (node == null) return 0;
+
+    Set<Integer> set = new HashSet<>();
+    
+    countDistinctValues(node, set);
+    return set.size();
+  }
+
+  // helper function 
+  private static void countDistinctValues(TreeNode<Integer> node, Set<Integer> set){
+    if (node == null) return;
+
+    set.add(node.value);
+    countDistinctValues(node.left, set);
+    countDistinctValues(node.right, set);
   }
 
   /**
@@ -72,6 +139,18 @@ public class Traversals {
    * @return true if there exists a strictly increasing root-to-leaf path, false otherwise
    */
   public static boolean hasStrictlyIncreasingPath(TreeNode<Integer> node) {
+    if (node == null) return false;
+
+    if (node.left == null && node.right == null) return true;
+
+    if (node.left != null) {
+      if (node.left.value > node.value && hasStrictlyIncreasingPath(node.left)) return true;
+    }
+
+    if (node.right != null) {
+      if (node.right.value > node.value && hasStrictlyIncreasingPath(node.right)) return true;
+    }
+    
     return false;
   }
 
