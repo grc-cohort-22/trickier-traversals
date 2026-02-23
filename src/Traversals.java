@@ -11,7 +11,16 @@ public class Traversals {
    * @return the sum of leaf node values, or 0 if the tree is null
    */
   public static int sumLeafNodes(TreeNode<Integer> node) {
-    return 0;
+    if(node==null) return 0;
+    int sum = 0;
+    if(node.left == null && node.right == null) {
+      sum += node.value;
+    }
+
+    sum += sumLeafNodes(node.left);
+    sum += sumLeafNodes(node.right);
+    
+    return sum;
   }
 
   /**
@@ -23,7 +32,15 @@ public class Traversals {
    * @return the count of internal nodes, or 0 if the tree is null
    */
   public static int countInternalNodes(TreeNode<Integer> node) {
-    return 0;
+    if(node == null) return 0;
+    int sum = 0;
+    if(node.left != null || node.right != null) {
+      sum ++;
+    }
+    sum += countInternalNodes(node.left);
+    sum += countInternalNodes(node.right);
+
+    return sum;
   }
 
   /**
@@ -37,7 +54,8 @@ public class Traversals {
    * @return a post-order traversal string, or an empty string if the tree is null
    */
   public static <T> String buildPostOrderString(TreeNode<T> node) {
-    return null;
+    if(node == null) return "";
+    return buildPostOrderString(node.left) + buildPostOrderString(node.right) + node.value;
   }
 
   /**
@@ -49,7 +67,23 @@ public class Traversals {
    * @return a list of node values in a top-to-bottom order, or an empty list if the tree is null
    */
   public static <T> List<T> collectLevelOrderValues(TreeNode<T> node) {
-    return null;
+    if(node == null) return new ArrayList<>();
+    List<T> l = new ArrayList<>();
+    Queue<TreeNode<T>> q = new LinkedList<>();
+    q.add(node);
+
+    while(!q.isEmpty()) {
+      TreeNode<T> c = q.poll();
+      l.add(c.value);
+      if(c.left != null) {
+        q.add(c.left);
+      }
+      if(c.right != null) {
+        q.add(c.right);
+      }
+    }
+
+    return l;
   }
 
   /**
@@ -60,7 +94,26 @@ public class Traversals {
    * @return the number of unique values in the tree, or 0 if the tree is null
    */
   public static int countDistinctValues(TreeNode<Integer> node) {
-    return 0;
+    if (node == null) return 0;
+
+    Set<Integer> setValues = new HashSet<>();
+    Stack<TreeNode<Integer>> s = new Stack<>();
+    s.push(node);
+
+    while (!s.isEmpty()) {
+        TreeNode<Integer> c = s.pop();
+        setValues.add(c.value);
+
+        if (c.left != null) {
+            s.push(c.left);
+        }
+
+        if (c.right != null) {
+            s.push(c.right);
+        }
+    }
+
+    return setValues.size();
   }
 
   /**
