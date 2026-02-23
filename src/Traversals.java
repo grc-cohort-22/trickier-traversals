@@ -11,7 +11,11 @@ public class Traversals {
    * @return the sum of leaf node values, or 0 if the tree is null
    */
   public static int sumLeafNodes(TreeNode<Integer> node) {
-    return 0;
+    if (node == null) return 0;
+    int sum = node.value;
+    if (node.left != null || node.right != null) sum = 0;
+    sum += sumLeafNodes(node.left) + sumLeafNodes(node.right);
+    return sum;
   }
 
   /**
@@ -23,7 +27,11 @@ public class Traversals {
    * @return the count of internal nodes, or 0 if the tree is null
    */
   public static int countInternalNodes(TreeNode<Integer> node) {
-    return 0;
+    if (node == null) return 0;
+    int count = 0;
+    if (node.left != null || node.right != null) count = 1;
+    count += countInternalNodes(node.left) + countInternalNodes(node.right);
+    return count; 
   }
 
   /**
@@ -37,7 +45,12 @@ public class Traversals {
    * @return a post-order traversal string, or an empty string if the tree is null
    */
   public static <T> String buildPostOrderString(TreeNode<T> node) {
-    return null;
+    if (node == null) return "";
+    String treeString = "";
+    treeString += buildPostOrderString(node.left);
+    treeString += buildPostOrderString(node.right);
+    treeString += node.value;
+    return treeString;
   }
 
   /**
@@ -49,7 +62,19 @@ public class Traversals {
    * @return a list of node values in a top-to-bottom order, or an empty list if the tree is null
    */
   public static <T> List<T> collectLevelOrderValues(TreeNode<T> node) {
-    return null;
+    if (node == null) return List.of(); //returning an empty list without having to define one through 'new';
+    List<T> list = new ArrayList<>();
+    list.add(node.value);
+    levelorder(node, list);
+    return list;
+  }
+
+  private static <T> void levelorder(TreeNode<T> node, List<T> list){
+    if (node == null) return;
+    if (node.left != null) list.add(node.left.value);
+    if (node.right != null) list.add(node.right.value);
+    levelorder(node.left, list);
+    levelorder(node.right, list);
   }
 
   /**
@@ -60,7 +85,17 @@ public class Traversals {
    * @return the number of unique values in the tree, or 0 if the tree is null
    */
   public static int countDistinctValues(TreeNode<Integer> node) {
-    return 0;
+    if (node == null) return 0;
+    Set<Integer> nodeSet = new HashSet<>();
+    count(node, nodeSet);
+    return nodeSet.size();
+  }
+
+  private static void count(TreeNode<Integer> node, Set<Integer> setNodes){
+    if (node == null) return;
+    setNodes.add(node.value);
+    count(node.left, setNodes);
+    count(node.right, setNodes);
   }
 
   /**
