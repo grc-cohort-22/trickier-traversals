@@ -11,7 +11,11 @@ public class Traversals {
    * @return the sum of leaf node values, or 0 if the tree is null
    */
   public static int sumLeafNodes(TreeNode<Integer> node) {
-    return 0;
+    if(node == null) return 0;
+    
+    if(node.left == null && node.right == null) return node.value;
+
+    return sumLeafNodes(node.left) + sumLeafNodes(node.right);
   }
 
   /**
@@ -23,7 +27,22 @@ public class Traversals {
    * @return the count of internal nodes, or 0 if the tree is null
    */
   public static int countInternalNodes(TreeNode<Integer> node) {
-    return 0;
+    /*
+         1
+        / \
+       2   3
+      /     \
+     3       4
+
+     if node.left != null || node.right != null
+    */
+    if(node == null) return 0;
+
+    // int leftTree = countInternalNodes(node.left);
+    // int rightTree = countInternalNodes(node.right);
+    // if (node.left != null || node.right != null) { return + leftTree + rightTree + 1; }
+
+    return (node.left != null || node.right != null) ? countInternalNodes(node.left) + countInternalNodes(node.right) + 1 : 0;
   }
 
   /**
@@ -37,7 +56,21 @@ public class Traversals {
    * @return a post-order traversal string, or an empty string if the tree is null
    */
   public static <T> String buildPostOrderString(TreeNode<T> node) {
-    return null;
+    /*
+         a
+        / \
+       b   d
+      /     \
+     c       e             output: abcde
+       if(node == null) return "";
+    */
+   
+    // base case
+    if(node == null) return "";
+    // String letterLeft = buildPostOrderString(node.left);
+    // String letterRight = buildPostOrderString(node.right);
+
+    return buildPostOrderString(node.left) + buildPostOrderString(node.right) + node.value;
   }
 
   /**
@@ -49,7 +82,23 @@ public class Traversals {
    * @return a list of node values in a top-to-bottom order, or an empty list if the tree is null
    */
   public static <T> List<T> collectLevelOrderValues(TreeNode<T> node) {
-    return null;
+     /*
+         *        "Alpha"
+         *         /    \
+         *   "Beta7"     "Gamma1"
+         *    /  \
+         * "D#4"  "E9"
+         *
+         * Level order: Alpha, Beta7, Gamma1, D#4, E9 actual [Alpha, Beta7, D#4, E9, Gamma1]
+         */
+    if (node == null) { return List.of(); }
+    List<T> allLevelOrders = new ArrayList<>();
+
+    
+    allLevelOrders.addAll(collectLevelOrderValues(node.left));
+    allLevelOrders.add(node.value);
+    allLevelOrders.addAll(collectLevelOrderValues(node.right));
+    return allLevelOrders;
   }
 
   /**
@@ -60,8 +109,30 @@ public class Traversals {
    * @return the number of unique values in the tree, or 0 if the tree is null
    */
   public static int countDistinctValues(TreeNode<Integer> node) {
-    return 0;
+     /*
+         *         0
+         *        / \
+         *      -1   1
+         *      /   / \
+         *    -1   10  0
+         *
+         * Distinct: -1, 0, 1, 10 => 4
+         */
+    if(node == null) return 0;
+    HashSet<Integer> nums = new HashSet<>();
+    countDistinctValuesHelper(node, nums);
+  
+    return nums.size();
   }
+
+  public static void countDistinctValuesHelper(TreeNode<Integer> node, HashSet<Integer> set){
+    if(node == null) return;
+
+    set.add(node.value);
+
+    countDistinctValuesHelper(node.left, set);
+    countDistinctValuesHelper(node.right, set);
+  } 
 
   /**
    * Determines whether there is at least one root-to-leaf path in the tree
@@ -72,7 +143,35 @@ public class Traversals {
    * @return true if there exists a strictly increasing root-to-leaf path, false otherwise
    */
   public static boolean hasStrictlyIncreasingPath(TreeNode<Integer> node) {
-    return false;
+      /*
+         *         3
+         *       /   \
+         *      5     2
+         *     / \
+         *    10  1
+         *   /
+         *  11
+         *
+         * Path 3 -> 5 -> 10 -> 11 is strictly increasing => true
+         */
+    if (node == null) return false;
+    Stack<Integer> stack = new Stack<>();
+    
+    return hasStrictlyIncreasingPathHelper(node, stack);
+  }
+  public static boolean hasStrictlyIncreasingPathHelper(TreeNode<Integer> node, Stack<Integer> stack) {
+    if (node == null) return true;
+    if (node.left == null || node.right == null) return true;
+    
+    if (!stack.isEmpty()) {
+      int previous = stack.peek();
+      if (previous > node.left.value && previous > node.right.value) return false;
+    } else {
+      stack.add(node.value);
+    }
+
+    return (hasStrictlyIncreasingPathHelper(node.left, stack) && hasStrictlyIncreasingPathHelper(node.right, stack));
+    
   }
 
   // OPTIONAL CHALLENGE
