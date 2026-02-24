@@ -31,7 +31,7 @@ public class TraversalsTest {
          *         / \   /
          *       9   9  100
          *          / \
-         *         31  7
+         *         7 31 
          *
          * Leaf nodes: 9, 31, 7, 100
          * Sum = 9 + 31 + 7 + 100 = 147
